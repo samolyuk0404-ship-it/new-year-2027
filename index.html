@@ -197,6 +197,10 @@ a{color:#2b587a}a:hover{color:#2b587a;text-decoration:underline}
 .won{font-family:Tahoma,sans-serif;color:#45688e;background:#dae2e8;font-size:15px;text-shadow:none;max-width:520px;margin:18px auto 0;padding:6px 10px;box-sizing:border-box}
 .fcert{max-width:520px;margin:0 auto;background:#fff;border:1px solid #dae2e8;outline:none;border-radius:0;box-shadow:none;font-size:15px;padding:20px 18px;box-sizing:border-box}
 .fclose{display:block;margin:18px auto 0;background:linear-gradient(#bfe3ff,#0066ff 50%,#0044bb);border:2px outset #9fd0ff;border-radius:4px;font-family:Tahoma,sans-serif}
+
+.certframe{display:none;position:fixed;inset:0;z-index:998;background:#fff}
+.certframe iframe{width:100%;height:100%;border:0}
+.certframe button{position:absolute;top:52px;right:12px;z-index:2}
 </style></head><body>
 <div class="top"><b>втролтакте</b> &nbsp; моя страница &nbsp; друзья &nbsp; сообщения <b>(13)</b> &nbsp; аудиозаписи</div>
 <div class="vkmenu"><span>Моя Страница</span><span>Мои Друзья</span><span>Мои Фотографии</span><span>Мои Аудиозаписи</span><span>Мои Сообщения <b>(13)</b></span><span>Мои Группы</span></div><div class="wrap"><div class="garland">🔴🟡🟢🔵🟣🔴🟡🟢🔵🟣🔴🟡🟢🔵🟣</div>
@@ -245,7 +249,7 @@ a{color:#2b587a}a:hover{color:#2b587a;text-decoration:underline}
 <button class="fbtn fmove" id="rightBtn">▶</button>
 </div>
 </div></div>
-<div class="finale" id="finale">
+<div class="certframe" id="certFrame"><button class="glossy" onclick="document.getElementById('certFrame').style.display='none'">закрыть</button><iframe src="https://samolyuk0404-ship-it.github.io/new-year-2027/sertifikat.html"></iframe></div><div class="finale" id="finale">
 <div class="rainbow">ПОЛУЧИЛОСЬ!!!!!!<br>с третьей попытки!!!<br>автомат сдался</div>
 <div class="won">ВЫИГРАЛА 🏆</div>
 <div class="fcert"><b>🏆 СЕРТИФИКАТ 🏆</b><br><br>ты официально вытянула игрушку из автомата!!!<br>впервые в истории<br><br>а еще этот сертификат дает право на <b>100 настоящих попыток</b> в настоящем автомате за мой счёт<br><br>срок действия: весь 2027 год</div>
@@ -329,7 +333,7 @@ cable.style.height='118px';
 setTimeout(()=>{hook.textContent='✊';
 setTimeout(()=>{cable.style.height='24px';claw.classList.remove('shake');tries--;hearts();
 if(tries===0){hook.textContent='🦇';$('fprize').style.display='block';$('fmsg').textContent='ПОЛУЧИЛОСЬ!!!!!!';
-confetti();setTimeout(()=>{location.href='https://samolyuk0404-ship-it.github.io/new-year-2027/sertifikat.html'},1600);}
+confetti();setTimeout(()=>{document.getElementById('certFrame').style.display='block'},1600);}
 else{$('fmsg').textContent=msgs[2-tries];hook.textContent='🪝';$('grabBtn').disabled=false;}
 busy=false;},850);},850);};
 function confetti(){const colors=['#ff004c','#ff8a00','#fff200','#00e676','#00cfff','#d500f9'];
