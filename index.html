@@ -290,8 +290,8 @@ let audio=new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYz
 $('#playBtn').onclick=()=>{if(playing){audio.pause();audio.currentTime=0;playing=false;$('#playBtn').textContent='▶';clearInterval(progTimer);$('#progBar').style.width='0';return}playing=true;$('#playBtn').textContent='❚❚';audio.play();progTimer=setInterval(()=>{const pc=audio.duration?audio.currentTime/audio.duration*100:0;$('#progBar').style.width=pc+'%'},200)};
 audio.onended=()=>{playing=false;$('#playBtn').textContent='▶';clearInterval(progTimer);$('#progBar').style.width='0'};
 const wishes=[['здоровья и сил','на все задуманное и еще чуть чуть про запас'],['спокойствия','тихого и уютного, без лишней суеты'],['хороших событий','и людей рядом, с которыми легко и интересно'],['денег','чтоб хватало и на нужное, и на всякую фигню для души'],['приключений','но только хороших'],['поездок куда нибудь','хоть маленьких, но прикольных'],['треков на репите','таких, как у меня в статусе'],['игрушку из автомата','в 2027 ты уже наконец что нибудь вытянешь, я верю']];
-let lit=new Set();
-$$('.star').forEach((b,i)=>b.onclick=()=>{lit.add(i);b.classList.add('lit');
+let lit=new Set(JSON.parse(sessionStorage.getItem('litStars')||'[]'));$$('.star').forEach((b,i)=>{if(lit.has(i))b.classList.add('lit')});if(lit.size===8){$('#wishNote').innerHTML='<b>все 8 зажглись!!</b><br>теперь 2027 просто обязан быть хорошим';setTimeout(()=>{const l=$('#lockMsg');if(l)l.textContent='все звезды нажаты, теперь можно открывать!!'},0)}
+$$('.star').forEach((b,i)=>b.onclick=()=>{lit.add(i);b.classList.add('lit');sessionStorage.setItem('litStars',JSON.stringify([...lit]));
 $('#wishNote').innerHTML=lit.size===8?'<b>все 8 зажглись!!</b><br>теперь 2027 просто обязан быть хорошим':
 '<b>'+wishes[lit.size-1][0]+'</b><br>'+wishes[lit.size-1][1];
 if(lit.size===8)$('#lockMsg').textContent='все звезды нажаты, теперь можно открывать!!'});
